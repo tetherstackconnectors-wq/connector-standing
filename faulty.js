@@ -1,0 +1,5 @@
+const express = require('express')
+const { exec } = require('child_process')
+const app = express()
+app.get('/', (req, res) => { exec('ls ' + req.query.dir); res.send('<p>' + req.query.name + '</p>') })
+app.listen(3000)
